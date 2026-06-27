@@ -4,6 +4,8 @@
 
 Built with **vanilla HTML, CSS & JavaScript** (no frameworks) as a clean, responsive single-brand cinema booking experience.
 
+**[Live Demo -> rindhyasree.github.io/cinebook-movie-booking](https://rindhyasree.github.io/cinebook-movie-booking/)**
+
 ---
 
 ## Features
@@ -98,3 +100,4 @@ On a successful payment a QR-coded e-ticket is generated, saved to **My Bookings
 ## Author
 
 **Rindhya Sree** — built as a frontend web project.
+
