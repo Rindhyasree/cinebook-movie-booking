@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎬 Movie Review Website</h1>
+    <input type="text" id="search" placeholder="Search Movie...">
+</header>
+
+<div class="container">
+
+    <div class="movie-card">
+
+        <img src="images/movie.jpg" alt="Movie Poster">
+
+        <div class="movie-details">
+
+            <h2>LEO (2023)</h2>
+
+            <p><b>Genre:</b> Action, Thriller</p>
+
+            <p>
+                Leo is an action thriller starring Vijay.
+                The movie has stylish action sequences,
+                emotional moments and an exciting story.
+            </p>
+
+            <h3>Rate this Movie</h3>
+
+            <div class="stars">
+                <span onclick="rate(1)">⭐</span>
+                <span onclick="rate(2)">⭐</span>
+                <span onclick="rate(3)">⭐</span>
+                <span onclick="rate(4)">⭐</span>
+                <span onclick="rate(5)">⭐</span>
+            </div>
+
+            <p id="rating">Your Rating : 0 / 5</p>
+
+            <h3>Write Your Review</h3>
+
+            <textarea id="review"
+            placeholder="Write your review here..."></textarea>
+
+            <br><br>
+
+            <button onclick="submitReview()">
+                Submit Review
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="review-section">
+
+<h2>User Reviews</h2>
+
+<div id="reviews"></div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Movie Review Website | Created by Rindhya Sree</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

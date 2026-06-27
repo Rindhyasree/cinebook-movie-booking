@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Tickets - CineBook</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><i class="fas fa-film"></i><span>CineBook</span></a>
+    <nav class="nav"><a href="index.html">Home</a><a href="index.html#now-showing">Now Showing</a><a href="bookings.html">My Bookings</a></nav>
+    <div class="h-search">
+      <input type="text" id="searchInput" placeholder="Search movies..." oninput="handleSearch()" onfocus="handleSearch()">
+      <i class="fas fa-search h-search-icon"></i>
+      <div id="searchResults"></div>
+    </div>
+    <a href="#" class="btn-signin">Sign In</a>
+  </div>
+</header>
+
+<!-- Movie top bar -->
+<div class="booking-topbar" id="bookingTopbar"></div>
+
+<div class="booking-wrap">
+  <div class="booking-left">
+
+    <!-- Step 1: Date -->
+    <div class="step-card" id="step1">
+      <div class="step-head"><span class="step-num">1</span><h3>Select Date</h3></div>
+      <div class="date-strip" id="dateStrip"></div>
+    </div>
+
+    <!-- Step 2: Theater & Time -->
+    <div class="step-card locked" id="step2">
+      <div class="step-head"><span class="step-num">2</span><h3>Select Theater &amp; Showtime</h3></div>
+      <div id="theaterList"></div>
+    </div>
+
+    <!-- Step 3: Seats -->
+    <div class="step-card locked" id="step3">
+      <div class="step-head"><span class="step-num">3</span><h3>Select Seats</h3></div>
+      <div class="screen-wrap">
+        <div class="screen-line"></div>
+        <div class="screen-text">ALL EYES THIS WAY PLEASE!</div>
+      </div>
+      <div id="seatMap"></div>
+      <div class="seat-legend">
+        <div class="sl-item"><div class="sl-dot sl-av"></div>Available</div>
+        <div class="sl-item"><div class="sl-dot sl-sel"></div>Selected</div>
+        <div class="sl-item"><div class="sl-dot sl-bk"></div>Booked</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary -->
+  <div class="booking-summary" id="bookingSummary">
+    <div class="bs-head"><i class="fas fa-receipt" style="color:#cc0c39;margin-right:8px;"></i>Booking Summary</div>
+    <div id="summaryBody"><p class="bs-empty">Select a date and showtime to continue.</p></div>
+    <button class="btn-pay" id="payBtn" disabled onclick="initiatePayment()">
+      <i class="fas fa-lock"></i> Proceed to Pay
+    </button>
+    <div class="rzp-note">Secured by <strong>Razorpay</strong> &nbsp;&#x1F512;</div>
+  </div>
+</div>
+
+<!-- Payment Failed Modal -->
+<div class="success-modal" id="failModal">
+  <div class="success-box">
+    <div class="success-icon">&#10060;</div>
+    <h2 style="color:#e53935;">Payment Failed</h2>
+    <p class="sub">Your payment could not be processed. You have not been charged.</p>
+    <div class="ticket-info" id="failInfo"></div>
+    <div class="success-btns">
+      <button class="btn-print" onclick="document.getElementById('failModal').classList.remove('show')"><i class="fas fa-redo"></i> Try Again</button>
+      <button class="btn-home" onclick="location.href='index.html'"><i class="fas fa-home"></i> Go Home</button>
+    </div>
+  </div>
+</div>
+<!-- Razorpay Fallback Payment Modal -->
+<div class="pay-modal" id="payModal">
+  <div class="pay-box">
+    <div class="pay-box-head">
+      <h3>Complete Payment</h3>
+      <p>CineBook &bull; Secure Checkout (Test Mode)</p>
+    </div>
+    <div class="pay-amount" id="payAmount"></div>
+    <div class="pay-field"><label>Card Number</label><input type="text" id="cardNum" placeholder="4111 1111 1111 1111" maxlength="19" oninput="fmtCard(this)"></div>
+    <div class="pay-row">
+      <div class="pay-field"><label>Expiry</label><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5"></div>
+      <div class="pay-field"><label>CVV</label><input type="text" id="cardCvv" placeholder="123" maxlength="3"></div>
+    </div>
+    <div class="pay-field"><label>Name on Card</label><input type="text" id="cardName" placeholder="Your Full Name"></div>
+    <button class="btn-pay-now" onclick="processPayment()"><i class="fas fa-lock"></i> Pay Now</button>
+    <button class="btn-cancel-pay" onclick="document.getElementById('payModal').classList.remove('show')">Cancel</button>
+    <div class="pay-test-hint">Success: 4100 2800 0000 1007 &bull; Decline: 4000 0000 0000 0002 &bull; Any future date &amp; CVV</div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="success-icon">&#127881;</div>
+    <h2>Booking Confirmed!</h2>
+    <p class="sub">Your tickets have been booked successfully.</p>
+    <div class="ticket-info" id="ticketInfo"></div>
+    <div class="success-btns">
+      <button class="btn-print" onclick="downloadTicket('ticketInfo','CineBook-Ticket')"><i class="fas fa-download"></i> Download</button>
+      <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      <button class="btn-home" onclick="location.href='index.html'"><i class="fas fa-home"></i> Go Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="app.js"></script>
+<script src="booking.js"></script>
+<script>initBookingPage();</script>
+</body>
+</html>
+
+
+
+
+

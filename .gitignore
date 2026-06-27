@@ -1,0 +1,15 @@
+﻿# ---- Secrets (NEVER commit) ----
+rzp-key.csv
+
+# ---- Windows / drive-root system folders ----
+$RECYCLE.BIN/
+System Volume Information/
+Thumbs.db
+desktop.ini
+
+# ---- Editor / OS ----
+.vscode/
+.DS_Store
+
+# ---- Misc / scratch ----
+*.log

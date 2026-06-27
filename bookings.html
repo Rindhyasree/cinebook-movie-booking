@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - CineBook</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><i class="fas fa-film"></i><span>CineBook</span></a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#now-showing">Now Showing</a>
+      <a href="bookings.html" class="active">My Bookings</a>
+    </nav>
+    <div class="h-search">
+      <input type="text" id="searchInput" placeholder="Search movies..." oninput="handleSearch()" onfocus="handleSearch()">
+      <i class="fas fa-search h-search-icon"></i>
+      <div id="searchResults"></div>
+    </div>
+    <a href="#" class="btn-signin">Sign In</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="sec-header">
+    <h2 class="sec-title">My Bookings</h2>
+    <button class="sec-see-all" style="background:none;border:none;cursor:pointer;" onclick="clearAllBookings()"><i class="fas fa-trash"></i> Clear All</button>
+  </div>
+  <div id="bookingsList"></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom">&copy; 2026 CineBook &nbsp;|&nbsp; Created by Rindhya Sree &nbsp;|&nbsp; Powered by Razorpay</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="app.js"></script>
+<script src="bookings.js"></script>
+<script>renderBookings();</script>
+</body>
+</html>
+
