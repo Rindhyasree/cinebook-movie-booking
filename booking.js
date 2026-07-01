@@ -37,10 +37,17 @@ function renderTopbar() {
     var img = document.createElement('img');
     img.src = movie.poster;
     img.className = 'btp-poster';
-    img.onerror = function() { this.parentNode.removeChild(this); };
+    img.alt = movie.title;
+    // Only fall back to the title text if the poster fails to load, so the
+    // name never overlaps a successfully loaded image.
+    img.onerror = function() {
+      if (this.parentNode) this.parentNode.removeChild(this);
+      posterEl.appendChild(document.createTextNode(movie.title));
+    };
     posterEl.appendChild(img);
+  } else {
+    posterEl.appendChild(document.createTextNode(movie.title));
   }
-  posterEl.appendChild(document.createTextNode(movie.title));
   inner.appendChild(posterEl);
 
   var infoEl = document.createElement('div');
