@@ -1,4 +1,4 @@
-﻿var movie = null, selDate = null, selDateLabel = '', selTheater = null, selTime = null, selSeats = [], seatState = {};
+var movie = null, selDate = null, selDateLabel = '', selTheater = null, selTime = null, selSeats = [], seatState = {};
 
 var SEAT_CONFIG = [
   { label: 'RECLINER', rows: ['A', 'B'],                count: 8,  priceKey: 'recliner', color: '#b8860b' },
@@ -58,20 +58,30 @@ function renderTopbar() {
   topbar.appendChild(inner);
 }
 
+var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// Formats an ISO date (YYYY-MM-DD) into a BookMyShow-style label, e.g. "Tue, 05 Jul".
+function fmtDate(iso) {
+  var p = iso.split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  var dd = ('0' + d.getDate()).slice(-2);
+  return DAYS[d.getDay()] + ', ' + dd + ' ' + MONTHS[d.getMonth()];
+}
+
 function renderDates() {
   var strip = document.getElementById('dateStrip');
   if (!strip) return;
-  var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   strip.innerHTML = '';
   for (var i = 0; i < 7; i++) {
     var d = new Date();
     d.setDate(d.getDate() + i);
-    var val = d.toISOString().split('T')[0];
-    var lbl = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : days[d.getDay()];
+    // Build ISO from local parts so the chip and stored date always match the day shown.
+    var val = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var lbl = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[d.getDay()];
     var btn = document.createElement('button');
     btn.className = 'date-chip';
-    btn.innerHTML = '<div class="date-day">' + lbl + '</div><div class="date-num">' + d.getDate() + '</div><div class="date-mon">' + months[d.getMonth()] + '</div>';
+    btn.innerHTML = '<div class="date-day">' + lbl + '</div><div class="date-num">' + d.getDate() + '</div><div class="date-mon">' + MONTHS[d.getMonth()] + '</div>';
     (function(v, l, b) {
       b.onclick = function() { selectDate(v, l, b); };
     })(val, lbl, btn);
@@ -245,7 +255,7 @@ function updateSummary() {
   var sub = getTotal(), fee = Math.round(sub * 0.05), total = sub + fee;
   var html = '';
   html += '<div class="bs-row"><span class="bs-label">Movie</span><span class="bs-val">' + movie.title + '</span></div>';
-  html += '<div class="bs-row"><span class="bs-label">Date</span><span class="bs-val">' + selDateLabel + ', ' + selDate + '</span></div>';
+  html += '<div class="bs-row"><span class="bs-label">Date</span><span class="bs-val">' + selDateLabel + ' &bull; ' + fmtDate(selDate) + '</span></div>';
   html += '<div class="bs-row"><span class="bs-label">Show</span><span class="bs-val">' + selTime + '</span></div>';
   html += '<div class="bs-row"><span class="bs-label">Theater</span><span class="bs-val" style="font-size:11px;">' + selTheater + '</span></div>';
   html += '<hr class="bs-divider">';
@@ -336,18 +346,33 @@ function showSuccess(paymentId, total) {
   all.unshift(booking);
   localStorage.setItem('cb_bookings', JSON.stringify(all));
   document.getElementById('ticketInfo').innerHTML =
-    '<div class="ti-row"><span class="ti-label">Booking ID</span><span class="ti-val ti-id">' + bookingId + '</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Movie</span><span class="ti-val">' + movie.title + ' (' + movie.year + ')</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Theater</span><span class="ti-val">' + selTheater + '</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Date &amp; Time</span><span class="ti-val">' + selDate + ' &bull; ' + selTime + '</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Seats</span><span class="ti-val">' + selSeats.join(', ') + '</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Amount Paid</span><span class="ti-val" style="color:#4caf50;font-size:16px;font-weight:800;">&#8377;' + total + '</span></div>' +
-    '<div class="ti-row"><span class="ti-label">Transaction ID</span><span class="ti-val ti-id" style="font-size:10px;word-break:break-all;">' + paymentId + '</span></div>' +
-    ticketQR(booking);
+    '<div class="bms-ticket">' +
+      '<div class="bmt-stub">' +
+        '<div class="bmt-title">' + movie.title + '</div>' +
+        '<div class="bmt-sub">' + movie.language + ' &bull; ' + movie.duration + ' &bull; (' + movie.year + ')</div>' +
+      '</div>' +
+      '<div class="bmt-grid">' +
+        '<div class="bmt-cell"><span class="bmt-k">Date</span><span class="bmt-v">' + fmtDate(selDate) + '</span></div>' +
+        '<div class="bmt-cell"><span class="bmt-k">Show</span><span class="bmt-v">' + selTime + '</span></div>' +
+        '<div class="bmt-cell"><span class="bmt-k">Screen</span><span class="bmt-v">Audi 1</span></div>' +
+        '<div class="bmt-cell"><span class="bmt-k">Seats (' + selSeats.length + ')</span><span class="bmt-v bmt-seats">' + selSeats.join(', ') + '</span></div>' +
+      '</div>' +
+      '<div class="bmt-venue"><i class="fas fa-map-marker-alt"></i> ' + selTheater + '</div>' +
+      '<div class="bmt-perf"><span class="bmt-notch bmt-notch-l"></span><span class="bmt-notch bmt-notch-r"></span></div>' +
+      '<div class="bmt-bottom">' +
+        '<div class="bmt-qr">' + ticketQRImg(booking) + '</div>' +
+        '<div class="bmt-meta">' +
+          '<div class="bmt-mrow"><span class="bmt-k">Booking ID</span><span class="bmt-id">' + bookingId + '</span></div>' +
+          '<div class="bmt-mrow"><span class="bmt-k">Amount Paid</span><span class="bmt-amt">&#8377;' + total + '</span></div>' +
+          '<div class="bmt-mrow"><span class="bmt-k">Txn</span><span class="bmt-txn">' + paymentId + '</span></div>' +
+          '<div class="bmt-scan"><i class="fas fa-qrcode"></i> Scan QR at the entrance</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   document.getElementById('successModal').classList.add('show');
 }
 
-function ticketQR(b) {
+function ticketQRImg(b) {
   var data = 'CineBook Ticket%0A' +
     'ID: ' + b.bookingId + '%0A' +
     'Movie: ' + encodeURIComponent(b.movie) + '%0A' +
@@ -355,11 +380,8 @@ function ticketQR(b) {
     'Theater: ' + encodeURIComponent(b.theater) + '%0A' +
     'Seats: ' + encodeURIComponent(b.seats) + '%0A' +
     'Paid: INR ' + b.total;
-  var url = 'https://api.qrserver.com/v1/create-qr-code/?size=130x130&margin=8&data=' + data;
-  return '<div class="ti-qr">' +
-    '<img src="' + url + '" alt="Ticket QR" crossorigin="anonymous" width="130" height="130">' +
-    '<span>Scan this QR at the theater entrance</span>' +
-    '</div>';
+  var url = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=6&data=' + data;
+  return '<img src="' + url + '" alt="Ticket QR" crossorigin="anonymous" width="104" height="104">';
 }
 
 function downloadTicket(elId, fileName) {

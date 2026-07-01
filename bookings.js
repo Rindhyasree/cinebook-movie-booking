@@ -1,5 +1,16 @@
-﻿function getBookings() {
+function getBookings() {
   return JSON.parse(localStorage.getItem('cb_bookings') || '[]');
+}
+
+// Formats an ISO date (YYYY-MM-DD) into a BookMyShow-style label, e.g. "Tue, 05 Jul".
+function fmtDate(iso) {
+  if (!iso || iso.indexOf('-') < 0) return iso || '';
+  var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var p = iso.split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  if (isNaN(d.getTime())) return iso;
+  return days[d.getDay()] + ', ' + ('0' + d.getDate()).slice(-2) + ' ' + months[d.getMonth()];
 }
 
 function posterFor(title) {
@@ -57,7 +68,7 @@ function renderBookings() {
             '<span class="bc-id">' + b.bookingId + '</span>' +
           '</div>' +
           '<div class="ti-row"><span class="ti-label">Theater</span><span class="ti-val">' + b.theater + '</span></div>' +
-          '<div class="ti-row"><span class="ti-label">Date &amp; Time</span><span class="ti-val">' + b.date + ' &bull; ' + b.time + '</span></div>' +
+          '<div class="ti-row"><span class="ti-label">Date &amp; Time</span><span class="ti-val">' + fmtDate(b.date) + ' &bull; ' + b.time + '</span></div>' +
           '<div class="ti-row"><span class="ti-label">Seats</span><span class="ti-val">' + b.seats + '</span></div>' +
           '<div class="ti-row"><span class="ti-label">Amount Paid</span><span class="ti-val" style="color:#4caf50;font-weight:800;">&#8377;' + b.total + '</span></div>' +
           '<div class="ti-row"><span class="ti-label">Txn ID</span><span class="ti-val" style="font-size:10px;word-break:break-all;">' + b.paymentId + '</span></div>' +

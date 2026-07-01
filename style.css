@@ -359,3 +359,73 @@ input,textarea,select{font-family:var(--font);outline:none;}
 .ti-qr{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);}
 .ti-qr img{background:#fff;padding:8px;border-radius:10px;width:130px;height:130px;}
 .ti-qr span{color:var(--text3);font-size:11px;text-align:center;}
+
+/* ===== BOOKMYSHOW-STYLE TICKET ===== */
+#ticketInfo{padding:0;background:transparent;border:none;}
+.bms-ticket{background:linear-gradient(160deg,#20202c,#17171f);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.bmt-stub{background:linear-gradient(135deg,var(--red),var(--red2));padding:16px 18px;}
+.bmt-title{font-size:19px;font-weight:800;color:#fff;line-height:1.2;}
+.bmt-sub{font-size:11px;color:rgba(255,255,255,0.88);margin-top:4px;}
+.bmt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:18px;}
+.bmt-cell{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.bmt-k{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);font-weight:600;}
+.bmt-v{font-size:14px;font-weight:700;color:#fff;}
+.bmt-seats{color:var(--gold);word-break:break-word;}
+.bmt-venue{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);padding:0 18px 16px;}
+.bmt-venue i{color:var(--red);}
+.bmt-perf{position:relative;height:2px;margin-bottom:2px;background:repeating-linear-gradient(90deg,var(--border) 0 7px,transparent 7px 14px);}
+.bmt-notch{position:absolute;top:-9px;width:20px;height:20px;border-radius:50%;background:var(--card);}
+.bmt-notch-l{left:-11px;}
+.bmt-notch-r{right:-11px;}
+.bmt-bottom{display:flex;gap:16px;align-items:center;padding:18px;}
+.bmt-qr img{background:#fff;padding:6px;border-radius:8px;display:block;}
+.bmt-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.bmt-mrow{display:flex;justify-content:space-between;gap:10px;font-size:12px;align-items:baseline;}
+.bmt-mrow .bmt-k{align-self:center;}
+.bmt-id{font-family:monospace;font-weight:800;color:var(--gold);letter-spacing:.5px;}
+.bmt-amt{font-weight:800;color:#4caf50;font-size:15px;}
+.bmt-txn{font-family:monospace;font-size:10px;color:var(--text2);word-break:break-all;text-align:right;}
+.bmt-scan{font-size:10px;color:var(--text3);margin-top:2px;}
+.bmt-scan i{color:var(--red);margin-right:4px;}
+
+/* ===== MOBILE-FRIENDLY BOOKING ===== */
+#seatMap{overflow-x:auto;}
+@media(max-width:768px){
+  .booking-topbar{padding:10px 14px;}
+  .booking-wrap{padding:18px 14px;gap:16px;}
+  .step-card{padding:16px;}
+  .btp-info h2{font-size:15px;}
+  .success-box{padding:24px 18px;}
+  .pay-box{padding:24px 18px;}
+}
+@media(max-width:480px){
+  .header-inner{padding:0 12px;gap:10px;}
+  .logo{font-size:17px;}
+  .h-search input{width:118px;}
+  .h-search input:focus{width:150px;}
+  .booking-topbar-inner{gap:10px;}
+  .btp-poster,.btp-poster-fb{width:44px;height:66px;}
+  .btp-info h2{font-size:14px;}
+  .btp-info p{font-size:11px;}
+  .btp-back{font-size:12px;}
+  .step-card{padding:14px;}
+  .step-head{margin-bottom:14px;}
+  .step-head h3{font-size:14px;}
+  .theater-row{padding:12px;}
+  .date-chip{padding:7px 11px;}
+  .tr-times{gap:6px;}
+  .time-chip{padding:6px 11px;}
+  .seat{width:22px;height:20px;font-size:7px;}
+  .seat-gap{width:12px;}
+  .seat-row-label{width:14px;}
+  .seat-legend{gap:12px;}
+  .booking-summary{padding:18px;}
+  .bmt-title{font-size:17px;}
+  .bmt-grid{padding:14px;gap:12px;}
+  .bmt-bottom{flex-direction:column;align-items:center;text-align:center;gap:12px;}
+  .bmt-meta{width:100%;align-items:stretch;}
+  .bmt-mrow{justify-content:space-between;}
+  .bmt-scan{text-align:center;}
+  .success-btns{flex-direction:column;}
+  .success-box h2{font-size:21px;}
+}
