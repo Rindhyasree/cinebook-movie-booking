@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook - Movie Tickets & Reviews</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><i class="fas fa-film"></i><span>CineBook</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="#now-showing">Now Showing</a>
+      <a href="#coming-soon">Coming Soon</a>
+      <a href="bookings.html">My Bookings</a>
+    </nav>
+    <div class="h-search">
+      <input type="text" id="searchInput" placeholder="Search movies, actors..." oninput="handleSearch()" onfocus="handleSearch()">
+      <i class="fas fa-search h-search-icon"></i>
+      <div id="searchResults"></div>
+    </div>
+    <a href="#" class="btn-signin">Sign In</a>
+  </div>
+</header>
+
+<!-- Hero Banner -->
+<div class="hero-banner">
+  <div id="heroSlider"></div>
+  <div class="hero-dots" id="heroDots"></div>
+</div>
+
+<!-- Language Filter -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="filter-tab active" data-lang="all" onclick="filterMovies('all')">All</div>
+    <div class="filter-tab" data-lang="tamil" onclick="filterMovies('tamil')">Tamil</div>
+    <div class="filter-tab" data-lang="hindi" onclick="filterMovies('hindi')">Hindi</div>
+    <div class="filter-tab" data-lang="telugu" onclick="filterMovies('telugu')">Telugu</div>
+    <div class="filter-tab" data-lang="english" onclick="filterMovies('english')">English</div>
+  </div>
+</div>
+
+<!-- Now Showing -->
+<section class="section" id="now-showing">
+  <div class="sec-header">
+    <h2 class="sec-title">Now Showing</h2>
+    <a href="#" class="sec-see-all">See All <i class="fas fa-chevron-right"></i></a>
+  </div>
+  <div class="movie-row" id="nowRow"></div>
+</section>
+
+<!-- Coming Soon -->
+<section class="section" id="coming-soon">
+  <div class="sec-header">
+    <h2 class="sec-title">Coming Soon</h2>
+    <a href="#" class="sec-see-all">See All <i class="fas fa-chevron-right"></i></a>
+  </div>
+  <div class="movie-row" id="soonRow"></div>
+</section>
+
+<!-- Features -->
+<div class="features-bar">
+  <div class="features-inner">
+    <div class="feat"><i class="fas fa-ticket-alt"></i><h4>Easy Booking</h4><p>Book in under 2 minutes</p></div>
+    <div class="feat"><i class="fas fa-shield-alt"></i><h4>Secure Payment</h4><p>100% safe via Razorpay</p></div>
+    <div class="feat"><i class="fas fa-star"></i><h4>Real Reviews</h4><p>Genuine user reviews</p></div>
+    <div class="feat"><i class="fas fa-mobile-alt"></i><h4>Instant E-Ticket</h4><p>Digital tickets instantly</p></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo"><i class="fas fa-film"></i><span>CineBook</span></div>
+      <p>Your ultimate destination for movie reviews and seamless ticket booking.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Movies</h4>
+      <a href="#now-showing">Now Showing</a>
+      <a href="#coming-soon">Coming Soon</a>
+      <a href="bookings.html">My Bookings</a>
+    </div>
+    <div class="footer-links">
+      <h4>Help</h4>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+      <a href="#">Refund Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 CineBook &nbsp;|&nbsp; Created by Rindhya Sree &nbsp;|&nbsp; Powered by Razorpay</div>
+</footer>
+
+<script src="script.js"></script>
+<script>renderHomepage();</script>
+</body>
+</html>
+
+
