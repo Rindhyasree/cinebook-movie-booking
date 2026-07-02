@@ -16,3 +16,13 @@ desktop.ini
 Screenshot 2026-07-01 192154.png
 
 .claude/
+
+# ---- Separate project: medicare-hospital (own repo) ----
+hospitalproject/
+medicare.css
+medicare.html
+medicare.js
+doctor3.jpg
+hospital.jpg
+MovieBookingSystem/doctor2.jpg
+MovieBookingSystem/images/doctor1.jpg
